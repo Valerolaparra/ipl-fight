@@ -1469,6 +1469,7 @@ function spriteDe(p) {
     case 'blabla': return HD.blabla(p.v);
     case 'comida': return HD.comida(p.v);
     case 'seVende': return HD.seVende();
+    case 'cafe': return HD.cafe();
     case 'cae': return HD[p.sprite]();
   }
   return null;

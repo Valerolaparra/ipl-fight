@@ -756,6 +756,29 @@ const HD = (() => {
     rect(g, 8, 0, 3, 2, '#9c9cac');   // anilla
     contorno(c);
   });
+  // Nuria: taza de café humeando (con el asa a la izquierda, va hacia la derecha)
+  const cafe = () => hecho('cafe', 26, 26, (g, w, h, c) => {
+    volumen(g, w, h, t => { t.beginPath(); t.moveTo(6, 9); t.lineTo(22, 9); t.lineTo(20, 24); t.lineTo(8, 24); t.closePath(); t.fill(); }, ['#8a8a96', '#c8c8d4', '#f0f0f6', '#ffffff'], { cil: true, brillo: '#ffffff', borde: false });
+    g.fillStyle = '#d8d8e2'; g.fillRect(1, 12, 3, 8); g.fillRect(3, 11, 4, 2); g.fillRect(3, 19, 4, 2);   // asa
+    rect(g, 7, 9, 14, 3, '#5a3418'); rect(g, 9, 10, 8, 1, '#8a5a30');   // café
+    rect(g, 6, 24, 16, 2, '#b8b8c4');   // plato
+    for (const [x, y] of [[10, 6], [11, 4], [10, 2], [16, 6], [15, 4], [16, 2]]) pxl(g, x, y, '#ffffff');   // humo
+    contorno(c);
+  });
+  // Nuria: cafetera italiana gigante que cae del cielo
+  const cafetera = () => hecho('cafetera', 76, 100, (g, w, h, c) => {
+    const ACERO = ['#3a3a44', '#6c6c7a', '#a8a8b8', '#dcdce8', '#ffffff'];
+    volumen(g, w, h, t => poli(t, [[14, 58], [62, 58], [66, 96], [10, 96]]), ACERO, { cil: true, brillo: '#ffffff', borde: false });   // depósito de abajo
+    volumen(g, w, h, t => t.fillRect(20, 52, 36, 7), ['#24242c', '#44444e', '#6c6c7a', '#9c9cac'], { cil: true, borde: false });   // cintura
+    volumen(g, w, h, t => poli(t, [[18, 52], [58, 52], [54, 14], [22, 14]]), ACERO, { cil: true, brillo: '#ffffff', borde: false });   // jarra de arriba
+    volumen(g, w, h, t => t.fillRect(20, 8, 36, 7), ACERO, { cil: true, borde: false });   // tapa
+    rect(g, 34, 2, 8, 7, '#1a1a20'); rect(g, 36, 3, 4, 2, '#4a4a56');   // pomo
+    g.fillStyle = '#6c6c7a'; poli(g, [[54, 16], [70, 12], [70, 16], [56, 22]]);   // pico
+    g.fillStyle = '#1a1a20'; g.fillRect(2, 18, 8, 34); g.fillRect(8, 18, 12, 6); g.fillRect(8, 46, 12, 6);   // asa negra
+    rect(g, 4, 22, 2, 26, '#3a3a44');
+    for (const [x, y] of [[68, 8], [70, 4], [66, 2], [72, 1]]) { rect(g, x, y, 2, 2, '#ffffff'); }   // vapor
+    contorno(c);
+  });
   // Pirul: lo que sale de la mochila (bocata, móvil, calcetín, plátano, botella de agua, libro)
   const trasto = (v) => hecho('trasto' + v, 32, 24, (g, w, h, c) => {
     if (v === 0) {   // bocata
@@ -906,7 +929,7 @@ const HD = (() => {
 
   const esferaGrande = () => esfera(3.2);
 
-  return { lata, trasto, pez, escopeta, perdigon, cartelLim, numeroTel, piedra, farola, blabla, patrulla, comida, pollo, seVende, botellin,
+  return { cafe, cafetera, lata, trasto, pez, escopeta, perdigon, cartelLim, numeroTel, piedra, farola, blabla, patrulla, comida, pollo, seVende, botellin,
     cerdito, marciano, insta, gafasNat, bici, zapatilla, esferaGrande, balon, llave, ascensor, sushi, demolicion, esfera, pintura, rodillo, camion, monitor, pesa, casco, moto, gondolero, arcoiris, rotulador, bolaFuegoHD, formula1, caja, aceituna, bloque, tnt, olla, garbanzo, tocino, ajedrez, trompetilla, fanta, marisco, chupito, culo, nota, ampli, cerbatana, dardo, paella, verdura, coca, manchaChoco, porro, alfombra,
     patin, radio, notaColor, estrella, bolaDisco, pico };
 })();

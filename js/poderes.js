@@ -213,15 +213,13 @@ PODERES.valero = {
     super(f) { J.proj.push({ tipo: 'cae', sprite: 'ascensor', duenyo: f, x: rivalDe(f).x, y: -80, vx: 0, vy: 1, g: 0.3, r: 40, dmg: 26, txt: '¡PLANTA BAJA!', cols: ['#9c9cac', '#ff3a3a', '#ffffff'] }); texto('¡ASCENSOR AVERIADO!', f.x, f.y - 140, '#ff3a3a', 3); },
 };
 PODERES.nuria = {
-    // Menú completo: hamburguesa, nuggets, bola de queso y alitas, por turnos
+    // Café hirviendo: dos tazas recién salidas de la máquina, que queman
     especial(f) {
-      const k = f.menu = ((f.menu ?? -1) + 1) % 4;
-      const n = k === 1 ? 3 : 1;
-      for (let i = 0; i < n; i++) J.proj.push({ tipo: 'comida', v: k, duenyo: f, x: f.x + f.mira * 22, y: f.y - (80 + i * 6) * f.s, vx: f.mira * (5.6 + i * 0.4), vy: -1.2 - i * 0.4, g: 0.06, r: 11, dmg: n > 1 ? 2.6 : 7, stun: 18, retraso: i * 6, txt: ['¡ÑAM!', '¡NUGGET!', '¡QUESO!', '¡ALITAS!'][k] });
-      texto(['¡UNA HAMBURGUESA!', '¡NUGGETS!', '¡BOLAS DE QUESO!', '¡ALITAS!'][k], f.x, f.y - 136 * f.s, '#ffb030', 2);
+      for (let i = 0; i < 2; i++) J.proj.push({ tipo: 'cafe', duenyo: f, x: f.x + f.mira * 22, y: f.y - (82 - i * 10) * f.s, vx: f.mira * (5.4 + i * 0.6), vy: -1.6 + i * 0.6, g: 0.06, r: 12, dmg: 5, stun: 18, retraso: i * 8, txt: '¡QUEMA!' });
+      texto(pick(['¡UN CAFÉ BIEN CARGADO!', '¡CORTADITO PARA TI!', '¡RECIÉN HECHO!']), f.x, f.y - 136 * f.s, '#c89060', 2);
     },
-    // Pollo gigante: se disfraza de pollo y va a picotazos
-    super(f) { f.cambia('pollo'); },
+    // Cafetera gigante: le cae encima una cafetera italiana enorme, hirviendo
+    super(f) { J.proj.push({ tipo: 'cae', sprite: 'cafetera', duenyo: f, x: rivalDe(f).x, y: -80, vx: 0, vy: 1, g: 0.3, r: 42, dmg: 26, txt: '¡CHUUUF!', cols: ['#dcdce8', '#5a3418', '#ffffff'] }); texto('¡CAFETERA GIGANTE!', f.x, f.y - 140, '#c89060', 3); destello('#c89060', 6); },
 };
 PODERES.paula = {
     // Brochazo: tira botes de pintura
